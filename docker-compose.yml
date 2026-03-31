@@ -1,24 +1,25 @@
 version: '3.9'
 
 services:
-  # ── MongoDB ──────────────────────────────────────────────────
-  mongo:
-    image: mongo:7
-    container_name: devops_mongo
+  # ── MySQL ─────────────────────────────────────────────────────
+  mysql:
+    image: mysql:8.0
+    container_name: devops_mysql
     restart: unless-stopped
     environment:
-      MONGO_INITDB_DATABASE: devops_db
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: devops_db
     volumes:
-      - mongo_data:/data/db
+      - mysql_data:/var/lib/mysql
     ports:
-      - "27017:27017"
+      - "3306:3306"
     networks:
       - app_network
     healthcheck:
-      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot"]
       interval: 10s
       timeout: 5s
-      retries: 5
+      retries: 10
 
   # ── Backend ───────────────────────────────────────────────────
   backend:
@@ -27,18 +28,19 @@ services:
       dockerfile: Dockerfile
     container_name: devops_backend
     restart: unless-stopped
-    env_file:
-      - ./backend/.env
     environment:
       PORT: 5000
-      DB_HOST: mongo
-      DB_URL: mongodb://mongo:27017/devops_db
+      DB_HOST: mysql
+      DB_USER: root
+      DB_PASSWORD: root
+      DB_NAME: devops_db
+      DB_PORT: 3306
       APP_NAME: DevOps Student App
       NODE_ENV: production
     ports:
       - "5000:5000"
     depends_on:
-      mongo:
+      mysql:
         condition: service_healthy
     networks:
       - app_network
@@ -59,7 +61,7 @@ services:
 
 # ── Volumes ────────────────────────────────────────────────────
 volumes:
-  mongo_data:
+  mysql_data:
     driver: local
 
 # ── Network ────────────────────────────────────────────────────
