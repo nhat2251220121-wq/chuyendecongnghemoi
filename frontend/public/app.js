@@ -1,7 +1,7 @@
 // ── Config ────────────────────────────────────────────────────
-// When running inside Docker, BACKEND_URL will be injected by nginx or env
-// For local dev: set to http://localhost:5000
-const API_BASE = window.API_BASE || 'http://localhost:5000';
+// In Docker: nginx proxies /api → backend:5000, so API_BASE = '' (relative)
+// Local dev without Docker: change to 'http://localhost:5000'
+const API_BASE = window.API_BASE !== undefined ? window.API_BASE : '';
 window.API_BASE = API_BASE;
 
 // ── State ──────────────────────────────────────────────────────
