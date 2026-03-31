@@ -3,106 +3,130 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DevOps Project – Task Manager</title>
+  <title>DevOps Mini Project</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- ── NAVBAR ────────────────────────────── -->
-  <nav class="navbar">
-    <div class="nav-brand">
-      <span class="nav-logo">⚡</span>
-      <span class="nav-title" id="appName">DevOps App</span>
-    </div>
-    <ul class="nav-links">
-      <li><a href="index.html" class="nav-link active">🏠 Trang chủ</a></li>
-      <li><a href="about.html" class="nav-link">👤 Về tôi</a></li>
-      <li><a href="health.html" class="nav-link">💚 Health</a></li>
-    </ul>
-  </nav>
+  <!-- Header Title -->
+  <header class="page-header">
+    <h1 class="main-title">DevOps Mini Project</h1>
+    <p class="sub-title">Quản lý danh sách sinh viên với kiến trúc fullstack hiện đại</p>
+  </header>
 
-  <!-- ── HERO ─────────────────────────────── -->
-  <section class="hero">
-    <div class="hero-content">
-      <h1 class="hero-title">Task Manager</h1>
-      <p class="hero-sub">Quản lý công việc hàng ngày · DevOps Project 2025</p>
-      <div class="hero-badges">
-        <span class="badge">Node.js</span>
-        <span class="badge">Express</span>
-        <span class="badge">MongoDB</span>
-        <span class="badge">Docker</span>
-      </div>
-    </div>
-    <div class="hero-glow"></div>
-  </section>
-
-  <!-- ── MAIN ─────────────────────────────── -->
   <main class="container">
-
-    <!-- Add Task Form -->
-    <section class="card form-card">
-      <h2 class="card-title">➕ Thêm công việc mới</h2>
-      <form id="taskForm" class="task-form">
-        <div class="form-row">
-          <input
-            type="text"
-            id="taskTitle"
-            class="input"
-            placeholder="Tên công việc *"
-            required
-          />
-          <input
-            type="text"
-            id="taskDesc"
-            class="input"
-            placeholder="Mô tả (tùy chọn)"
-          />
-          <button type="submit" class="btn btn-primary" id="submitBtn">
-            <span class="btn-icon">+</span> Thêm
-          </button>
-        </div>
-        <p id="formMsg" class="form-msg"></p>
-      </form>
-    </section>
-
-    <!-- Stats -->
-    <div class="stats-row">
-      <div class="stat-card">
-        <span class="stat-num" id="totalCount">0</span>
-        <span class="stat-label">Tổng</span>
-      </div>
-      <div class="stat-card done">
-        <span class="stat-num" id="doneCount">0</span>
-        <span class="stat-label">Hoàn thành</span>
-      </div>
-      <div class="stat-card pending">
-        <span class="stat-num" id="pendingCount">0</span>
-        <span class="stat-label">Chưa xong</span>
-      </div>
-    </div>
-
-    <!-- Task List -->
-    <section class="card">
+    
+    <!-- Top Card: System Status -->
+    <section class="card status-card">
       <div class="card-header">
-        <h2 class="card-title">📋 Danh sách công việc</h2>
-        <div class="filter-btns">
-          <button class="filter-btn active" data-filter="all">Tất cả</button>
-          <button class="filter-btn" data-filter="pending">Chưa xong</button>
-          <button class="filter-btn" data-filter="done">Xong</button>
+        <div class="icon-box icon-blue">
+          <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
         </div>
+        <h2>Trạng thái hệ thống</h2>
       </div>
-      <div id="taskList" class="task-list">
-        <div class="loading">
-          <div class="spinner"></div>
-          <p>Đang tải dữ liệu…</p>
+      <div class="status-content">
+        <div class="status-left">
+          <div class="status-dot tooltip" id="apiDot"></div>
+          <span class="status-label">Backend API</span>
+          <span class="badge badge-success" id="apiBadge">HOẠT ĐỘNG</span>
+        </div>
+        <div class="status-right" id="healthResponse">
+          GET /health → { "status": "ok" }
         </div>
       </div>
     </section>
+
+    <!-- Main Content 2 Columns -->
+    <div class="grid-2-cols">
+      
+      <!-- Left Column: Student Info -->
+      <section class="card info-card">
+        <div class="card-header">
+          <div class="icon-box icon-purple">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+          </div>
+          <h2>Thông Tin Sinh Viên</h2>
+        </div>
+        
+        <div class="avatar-section">
+          <div class="avatar">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 14.502l8 4 8-4M12 4.41703V1L4 5l8 4 8-4-8-4z"/></svg>
+          </div>
+        </div>
+
+        <div class="info-list" id="infoList">
+          <div class="info-row">
+            <span class="info-label">Họ và tên</span>
+            <span class="info-value highlight" id="aboutName">Đang tải...</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">MSSV</span>
+            <span class="info-value" id="aboutId">Đang tải...</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Lớp</span>
+            <span class="info-value" id="aboutClass">Đang tải...</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Trường</span>
+            <span class="info-value" id="aboutUni">Đang tải...</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Chuyên ngành</span>
+            <span class="info-value" id="aboutMajor">Đang tải...</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Column: Student List & Form -->
+      <section class="card list-card">
+        <div class="card-header space-between">
+          <div class="d-flex">
+            <div class="icon-box icon-green">
+              <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            </div>
+            <h2>Danh Sách Sinh Viên</h2>
+          </div>
+          <div class="badge badge-teal" id="studentCount">0 sinh viên</div>
+        </div>
+
+        <form id="studentForm" class="student-form">
+          <div class="form-grid">
+            <input type="text" id="inpName" placeholder="Họ tên *" required class="input-field" />
+            <input type="email" id="inpEmail" placeholder="Email *" required class="input-field" />
+            <input type="text" id="inpPhone" placeholder="Số điện thoại" class="input-field" />
+            <input type="text" id="inpClass" placeholder="Lớp" class="input-field" />
+          </div>
+          <button type="submit" class="btn-gradient" id="submitBtn">
+            <span class="btn-icon">+</span> Thêm sinh viên
+          </button>
+        </form>
+
+        <div class="table-container">
+          <table class="student-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>HỌ TÊN</th>
+                <th>EMAIL</th>
+                <th>SĐT</th>
+                <th>LỚP</th>
+              </tr>
+            </thead>
+            <tbody id="studentTableBody">
+              <!-- Rendered by JS -->
+            </tbody>
+          </table>
+          <div id="tableLoader" class="loader-text">Đang tải dữ liệu...</div>
+        </div>
+      </section>
+
+    </div>
   </main>
 
-  <footer class="footer">
-    <p>© 2025 DevOps Project · Nguyễn Văn A · DCCTCLC67</p>
+  <footer class="page-footer">
+    <p>⚡ Built with React · Node.js · MySQL · Docker</p>
   </footer>
 
   <script src="app.js"></script>
