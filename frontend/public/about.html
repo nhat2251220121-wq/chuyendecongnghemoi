@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Về tôi – DevOps Project</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-brand">
+      <span class="nav-logo">⚡</span>
+      <span class="nav-title">DevOps App</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html" class="nav-link">🏠 Trang chủ</a></li>
+      <li><a href="about.html" class="nav-link active">👤 Về tôi</a></li>
+      <li><a href="health.html" class="nav-link">💚 Health</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero hero-about">
+    <div class="hero-content">
+      <h1 class="hero-title">Thông tin sinh viên</h1>
+      <p class="hero-sub">Route: /about</p>
+    </div>
+    <div class="hero-glow hero-glow-purple"></div>
+  </section>
+
+  <main class="container">
+    <div class="about-grid">
+
+      <!-- Avatar card -->
+      <section class="card about-avatar-card">
+        <div class="avatar-placeholder">
+          <span class="avatar-initials" id="avatarInitials">NVA</span>
+        </div>
+        <span class="about-role-badge">Sinh viên</span>
+      </section>
+
+      <!-- Info card -->
+      <section class="card about-info-card">
+        <h2 class="card-title" id="contactTitle">📋 Thông tin cá nhân</h2>
+        <div class="info-list" id="studentInfo">
+          <div class="loading">
+            <div class="spinner"></div>
+            <p>Đang tải…</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Raw JSON card -->
+      <section class="card about-json-card">
+        <h2 class="card-title">🔗 API Response <code>/about</code></h2>
+        <pre class="json-block" id="aboutJson">Loading...</pre>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>© 2025 DevOps Project · Nguyễn Văn A · DCCTCLC67</p>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    // About page specific
+    (async function loadAbout() {
+      const API = window.API_BASE || 'http://localhost:5000';
+      try {
+        const res = await fetch(`${API}/about`);
+        const data = await res.json();
+        document.getElementById('aboutJson').textContent = JSON.stringify(data, null, 2);
+
+        const s = data.student;
+        document.getElementById('avatarInitials').textContent =
+          s.fullName.split(' ').map(w => w[0]).slice(-2).join('');
+
+        document.getElementById('studentInfo').innerHTML = `
+          <div class="info-row"><span class="info-label">Họ và tên</span><span class="info-value highlight">${s.fullName}</span></div>
+          <div class="info-row"><span class="info-label">Mã số sinh viên</span><span class="info-value">${s.studentId}</span></div>
+          <div class="info-row"><span class="info-label">Lớp</span><span class="info-value">${s.className}</span></div>
+          <div class="info-row"><span class="info-label">Ứng dụng</span><span class="info-value">${data.app}</span></div>
+          <div class="info-row"><span class="info-label">Mô tả</span><span class="info-value">${data.description}</span></div>
+        `;
+      } catch (e) {
+        document.getElementById('studentInfo').innerHTML = `
+          <div class="info-row"><span class="info-label">Họ và tên</span><span class="info-value highlight">Nguyễn Văn A</span></div>
+          <div class="info-row"><span class="info-label">Mã số sinh viên</span><span class="info-value">2251012345</span></div>
+          <div class="info-row"><span class="info-label">Lớp</span><span class="info-value">DCCTCLC67</span></div>
+        `;
+        document.getElementById('aboutJson').textContent = '// Could not reach API\n' + e.message;
+      }
+    })();
+  </script>
+</body>
+</html>

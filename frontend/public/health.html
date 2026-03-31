@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Health Check – DevOps Project</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-brand">
+      <span class="nav-logo">⚡</span>
+      <span class="nav-title">DevOps App</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html" class="nav-link">🏠 Trang chủ</a></li>
+      <li><a href="about.html" class="nav-link">👤 Về tôi</a></li>
+      <li><a href="health.html" class="nav-link active">💚 Health</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero hero-health">
+    <div class="hero-content">
+      <h1 class="hero-title">Health Check</h1>
+      <p class="hero-sub">Endpoint: /health</p>
+    </div>
+    <div class="hero-glow hero-glow-green"></div>
+  </section>
+
+  <main class="container">
+    <div class="health-grid">
+      <section class="card health-status-card">
+        <div class="health-icon" id="healthIcon">⏳</div>
+        <div class="health-label" id="healthLabel">Đang kiểm tra…</div>
+        <div class="health-status-dot" id="healthDot"></div>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">🔗 API Response <code>/health</code></h2>
+        <pre class="json-block" id="healthJson">Loading...</pre>
+        <button class="btn btn-primary" id="refreshBtn" style="margin-top:1rem">🔄 Kiểm tra lại</button>
+      </section>
+    </div>
+
+    <section class="card">
+      <h2 class="card-title">📊 Thông tin kết nối</h2>
+      <div class="info-list">
+        <div class="info-row"><span class="info-label">Backend URL</span><span class="info-value" id="backendUrl">–</span></div>
+        <div class="info-row"><span class="info-label">Frontend</span><span class="info-value">Nginx (port 80)</span></div>
+        <div class="info-row"><span class="info-label">Database</span><span class="info-value">MongoDB (port 27017)</span></div>
+        <div class="info-row"><span class="info-label">Thời gian kiểm tra</span><span class="info-value" id="checkTime">–</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2025 DevOps Project · Nguyễn Văn A · DCCTCLC67</p>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    async function checkHealth() {
+      const API = window.API_BASE || 'http://localhost:5000';
+      document.getElementById('backendUrl').textContent = API;
+      document.getElementById('healthIcon').textContent = '⏳';
+      document.getElementById('healthLabel').textContent = 'Đang kiểm tra…';
+      document.getElementById('healthDot').className = 'health-status-dot';
+      try {
+        const res = await fetch(`${API}/health`);
+        const data = await res.json();
+        document.getElementById('healthJson').textContent = JSON.stringify(data, null, 2);
+        document.getElementById('healthIcon').textContent = '✅';
+        document.getElementById('healthLabel').textContent = 'Hệ thống hoạt động tốt';
+        document.getElementById('healthDot').className = 'health-status-dot dot-ok';
+        document.getElementById('checkTime').textContent = data.timestamp || new Date().toLocaleString('vi-VN');
+      } catch (e) {
+        document.getElementById('healthJson').textContent = '{ "status": "error", "message": "Cannot reach backend" }';
+        document.getElementById('healthIcon').textContent = '❌';
+        document.getElementById('healthLabel').textContent = 'Không thể kết nối backend';
+        document.getElementById('healthDot').className = 'health-status-dot dot-error';
+        document.getElementById('checkTime').textContent = new Date().toLocaleString('vi-VN');
+      }
+    }
+    checkHealth();
+    document.getElementById('refreshBtn').addEventListener('click', checkHealth);
+  </script>
+</body>
+</html>
