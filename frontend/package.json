@@ -1,0 +1,12 @@
+{
+  "name": "devops-frontend",
+  "version": "1.0.0",
+  "description": "Frontend for DevOps App",
+  "scripts": {
+    "dev": "serve public -p 3000",
+    "start": "serve public -p 80"
+  },
+  "devDependencies": {
+    "serve": "^14.2.1"
+  }
+}

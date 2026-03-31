@@ -1,7 +1,8 @@
 // ── Config ────────────────────────────────────────────────────
-// In Docker: nginx proxies /api → backend:5000, so API_BASE = '' (relative)
-// Local dev without Docker: change to 'http://localhost:5000'
-const API_BASE = window.API_BASE !== undefined ? window.API_BASE : '';
+// Tự động nhận diện: nếu chạy npm run dev (port 3000) hoặc VS Code Live Server (port 5500)
+// thì gọi API thẳng vào backend port 5000. Nếu chạy Docker Nginx thì dùng link tương đối.
+const isLocal = ['3000', '5500'].includes(window.location.port);
+const API_BASE = window.API_BASE !== undefined ? window.API_BASE : (isLocal ? 'http://localhost:5000' : '');
 window.API_BASE = API_BASE;
 
 // ── State ──────────────────────────────────────────────────────

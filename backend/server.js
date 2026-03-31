@@ -13,13 +13,13 @@ app.use(express.json());
 
 // ─── MySQL Connection Pool ────────────────────────────────────────────────────
 const pool = mysql.createPool({
-  host:     process.env.DB_HOST     || 'localhost',
-  port:     parseInt(process.env.DB_PORT || '3306'),
-  user:     process.env.DB_USER     || 'root',
-  password: process.env.DB_PASSWORD || 'root',
-  database: process.env.DB_NAME     || 'devops_db',
+  host: process.env.DB_HOST || 'localhost',
+  port: parseInt(process.env.DB_PORT || '3306'),
+  user: process.env.DB_USER || 'root',
+  password: process.env.DB_PASSWORD || '021204',
+  database: process.env.DB_NAME || 'devops_db',
   waitForConnections: true,
-  connectionLimit:    10,
+  connectionLimit: 10,
 });
 
 // ─── Init Table ───────────────────────────────────────────────────────────────
@@ -56,11 +56,11 @@ app.get('/health', (req, res) => {
 app.get('/about', (req, res) => {
   res.json({
     student: {
-      fullName:  'Nguyễn Văn A',
+      fullName: 'Nguyễn Văn A',
       studentId: '2251012345',
       className: 'DCCTCLC67',
     },
-    app:         APP_NAME,
+    app: APP_NAME,
     description: 'Ứng dụng quản lý công việc đơn giản - DevOps Project',
   });
 });
