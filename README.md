@@ -1,9 +1,9 @@
 # DevOps Project — Task Manager App
 
 ## Thông tin sinh viên
-- **Họ tên:** Nguyễn Văn A
-- **MSSV:** 2251012345
-- **Lớp:** DCCTCLC67
+- **Họ tên:** Phạm Thanh Nhất
+- **MSSV:** 2251220121
+- **Lớp:** 22ct3
 
 ## Mô tả ứng dụng
 Ứng dụng quản lý công việc (Task Manager) – gồm Backend (Node.js/Express), Frontend (HTML/CSS/JS + Nginx), Database (MongoDB), triển khai bằng Docker Compose.
