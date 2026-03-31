@@ -52,10 +52,10 @@ app.get('/health', (req, res) => {
 
 app.get('/about', (req, res) => {
   res.json({
-    fullName: 'HUỲNH TRẦN SƠN SANH',
-    studentId: '2251220109',
-    className: 'K49',
-    university: 'Đại Học Đông Á',
+    fullName: 'Phạm Thanh Nhất',
+    studentId: '2251220121',
+    className: '22CT3',
+    university: 'Đại học Kiến trúc Đà Nẵng',
     major: 'Công Nghệ Thông Tin'
   });
 });

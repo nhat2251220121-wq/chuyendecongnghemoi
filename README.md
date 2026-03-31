@@ -6,7 +6,7 @@
 - **Lớp:** DCCTCLC67
 
 ## Mô tả ứng dụng
-Ứng dụng quản lý công việc (Task Manager) – gồm Backend (Node.js/Express), Frontend (HTML/CSS/JS + Nginx), Database (MongoDB), triển khai bằng Docker Compose.
+Ứng dụng quản lý sinh viên (Student Management) – gồm Backend (Node.js/Express), Frontend (HTML/CSS/JS + Nginx), Database (MySQL), triển khai bằng Docker Compose.
 
 ## Stack
 - Backend : Node.js 20 + Express
@@ -34,10 +34,10 @@ npm run dev
 |--------|------------------|---------------------|
 | GET    | /health          | Health check        |
 | GET    | /about           | Thông tin sinh viên |
-| GET    | /api/tasks       | Lấy danh sách task  |
-| POST   | /api/tasks       | Tạo task mới        |
-| PUT    | /api/tasks/:id   | Cập nhật task       |
-| DELETE | /api/tasks/:id   | Xóa task            |
+| GET    | /api/students    | Lấy danh sách SV  |
+| POST   | /api/students    | Thêm sinh viên (body: `{fullName, email, phone, className}`) |
+| PUT    | /api/students/:id| Cập nhật sinh viên  |
+| DELETE | /api/students/:id| Xóa sinh viên       |
 
 ## Cấu trúc thư mục
 ```
